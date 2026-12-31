@@ -37,9 +37,17 @@
                 <p class="prix">{{ p.prix }} DH</p>
                 <p v-if="p.stock >0">En stock :{{p.stock}}</p>
                 <p v-else>Rupture de stock</p>
+                <button @click="ajouter(p)" :disabled="p.stock === 0">Ajouter au panier</button>
             </article>
         </div>
+        <section class="panier">
+            <h2>Panier : {{panier.length}} article(s)</h2>
+            <p>Total: {{total}} DH</p>
+            <p v-show="total >= 1000">Livraison gratuite !</p>
+            <button @click="vider">Vider le panier</button>
+            </section>
     </main>
+
     <script>
         Vue.createApp({
             data() {
@@ -59,7 +67,8 @@
                     recherche: '',
                     categorie: 'toutes',
                     enStock: false,
-                    tri: 'nom'
+                    tri: 'nom',
+                    panier: []
 
                 };
             },
@@ -76,6 +85,9 @@
                     }
                     return liste.sort((a, b) => a.nom.localeCompare(b.nom));
     
+                },
+                total(){
+                    return this.panier.reduce((somme,p)=>somme + p.prix, 0);
                 }
 
             },
@@ -85,6 +97,16 @@
                     this.categorie = 'toutes';
                     this.enStock = false;
                     this.tri = 'nom';
+                },
+                ajouter(p){
+                    p.stock--;
+                    this.panier.push(p);
+                },
+                vider(){
+                    for (const p of this.panier){
+                        p.stock++;
+                    }
+                    this.panier = [];
                 }
             }
 
