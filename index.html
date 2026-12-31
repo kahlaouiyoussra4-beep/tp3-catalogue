@@ -12,35 +12,64 @@
 <body>
     <main id="app">
         <h1>{{ titre }}</h1>
-   
-    <div class="grille">
-        <article v-for="p in produits" :key="p.id" class="carte" :class="{ rupture: p.stock === 0}">
-            <h2>{{ p.nom }}</h2>
-            <p>{{ p.categorie }}</p>
-            <p class="prix">{{ p.prix }} DH</p>
-            <p v-if="p.stock >0">En stock :{{p.stock}}</p>
-            <p v-else>Rupture de stock</p>
-        </article>
-    </div>
+        <div class="filtres">
+            <input type="search" v-model="recherche" placeholder="Rechercher" aria-label="Rechercher">
+            <select v-model="categorie">
+                <option value="toutes">Toutes les catégories</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Audio">Audio</option>
+                <option value="Accessoires">Accessoires</option>
+            </select>
+            <label><input type="checkbox" v-model="enStock">En stock uniquement </label>
+
+        </div>
+        <p>{{produitsFiltres.length}} produit(s) sur {{ produits.length }}</p>
+        <p v-if="produitsFiltres.length === 0">Aucun produit ne correspond à ces filtres</p>
+        <div class="grille">
+            <article v-for="p in produitsFiltres" :key="p.id" class="carte" :class="{ rupture: p.stock === 0}">
+                <h2>{{ p.nom }}</h2>
+                <p>{{ p.categorie }}</p>
+                <p class="prix">{{ p.prix }} DH</p>
+                <p v-if="p.stock >0">En stock :{{p.stock}}</p>
+                <p v-else>Rupture de stock</p>
+            </article>
+        </div>
     </main>
     <script>
         Vue.createApp({
             data() {
                 return {
                     titre: 'Mini catalogue',
-                    produits:[
-                        {id:1, nom: 'Clavier mécanique', categorie: 'Informatique', prix: 450, stock: 12},
-                        {id:2, nom: 'Casque audio', categorie: 'Audio', prix: 600, stock: 0},
-                        {id:3, nom: 'Souris sans fil', categorie: 'Informatique', prix: 250, stock: 5},
-                        {id:4, nom: 'Webcam HD', categorie: 'Informatique', prix: 350, stock: 8},
-                        {id:5, nom: 'Enceinte Bluetooth', categorie: 'Audio', prix: 400, stock: 3},
-                        {id:6, nom: 'Tablette graphique', categorie: 'Informatique', prix: 800, stock: 2},
-                        {id:7, nom: 'Microphone USB', categorie: 'Audio', prix: 300, stock: 0},
-                        {id:8, nom: 'Disque dur externe', categorie: 'Informatique', prix: 550, stock: 10},
-                        {id:9, nom: 'Casque de réalité virtuelle', categorie: 'Informatique', prix: 1200, stock: 1},
+                    produits: [
+                        { id: 1, nom: 'Clavier mécanique', categorie: 'Informatique', prix: 450, stock: 12 },
+                        { id: 2, nom: 'Casque audio', categorie: 'Audio', prix: 600, stock: 0 },
+                        { id: 3, nom: 'Souris sans fil', categorie: 'Informatique', prix: 250, stock: 5 },
+                        { id: 4, nom: 'Webcam HD', categorie: 'Informatique', prix: 350, stock: 8 },
+                        { id: 5, nom: 'Enceinte Bluetooth', categorie: 'Audio', prix: 400, stock: 3 },
+                        { id: 6, nom: 'Tablette graphique', categorie: 'Informatique', prix: 800, stock: 2 },
+                        { id: 7, nom: 'Microphone USB', categorie: 'Audio', prix: 300, stock: 0 },
+                        { id: 8, nom: 'Disque dur externe', categorie: 'Informatique', prix: 550, stock: 10 },
+                        { id: 9, nom: 'Casque de réalité virtuelle', categorie: 'Informatique', prix: 1200, stock: 1 },
                     ],
+                    recherche: '',
+                    categorie: 'toutes',
+                    enStock: false,
+
                 };
             },
+            computed: {
+                produitsFiltres() {
+                    const text = this.recherche.trim().toLowerCase();
+                    return this.produits.filter((p) =>
+                        p.nom.toLowerCase().includes(text) &&
+                        (this.categorie === 'toutes' || p.categorie === this.categorie) &&
+                        (!this.enStock || p.stock > 0));
+
+                }
+
+            }
+
+
         }).mount('#app');
     </script>
 </body>
