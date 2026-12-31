@@ -18,7 +18,6 @@ h1 {
     margin-bottom: 2rem;
 }
 
-/* Filtres */
 .filtres {
     display: flex;
     flex-wrap: wrap;
@@ -50,7 +49,7 @@ select:focus {
     border-color: #456985;
 }
 
-/* Boutons */
+
 button {
     background: #263b50;
     color: white;
@@ -73,7 +72,7 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* Produits */
+
 .grille {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -110,8 +109,6 @@ button:disabled {
     width: 100%;
     margin-top: 12px;
 }
-
-/* Panier */
 .panier {
     background: #eaf2ed;
     border-radius: 10px;
@@ -128,7 +125,7 @@ button:disabled {
     margin-top: 8px;
 }
 
-/* Animation */
+
 @keyframes apparition {
     from {
         opacity: 0;
@@ -141,7 +138,7 @@ button:disabled {
     }
 }
 
-/* Responsive */
+
 @media (max-width: 600px) {
     main {
         padding: 1rem;
