@@ -1,24 +1,46 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="utf 8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mini catalogue</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://unpkg.com/vue@3"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mini catalogue</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3"></script>
 </head>
+
 <body>
-<main id="app">
-<h1>{{ titre }}</h1>
-</main>
-<script>
-Vue.createApp({
-data() {
-return {
-titre: 'Mini catalogue',
-};
-},
-}).mount('#app');
-</script>
+    <main id="app">
+        <h1>{{ titre }}</h1>
+   
+    <div class="grille">
+        <article v-for="p in produits" :key="p.id" class="carte">
+            <h2>{{ p.nom }}</h2>
+            <p>{{ p.categorie }}</p>
+            <p class="prix">{{ p.prix }} DH</p>
+        </article>
+    </div>
+    </main>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    titre: 'Mini catalogue',
+                    produits:[
+                        {id:1, nom: 'Clavier mécanique', categorie: 'Informatique', prix: 450, stock: 12},
+                        {id:2, nom: 'Casque audio', categorie: 'Audio', prix: 600, stock: 0},
+                        {id:3, nom: 'Souris sans fil', categorie: 'Informatique', prix: 250, stock: 5},
+                        {id:4, nom: 'Webcam HD', categorie: 'Informatique', prix: 350, stock: 8},
+                        {id:5, nom: 'Enceinte Bluetooth', categorie: 'Audio', prix: 400, stock: 3},
+                        {id:6, nom: 'Tablette graphique', categorie: 'Informatique', prix: 800, stock: 2},
+                        {id:7, nom: 'Microphone USB', categorie: 'Audio', prix: 300, stock: 0},
+                        {id:8, nom: 'Disque dur externe', categorie: 'Informatique', prix: 550, stock: 10},
+                        {id:9, nom: 'Casque de réalité virtuelle', categorie: 'Informatique', prix: 1200, stock: 1},
+                    ],
+                };
+            },
+        }).mount('#app');
+    </script>
 </body>
+
 </html>
